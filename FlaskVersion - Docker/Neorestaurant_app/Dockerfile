@@ -23,5 +23,5 @@ COPY . .
 # Flask รันที่ port 5000
 EXPOSE 5000
 
-# คำสั่งเริ่มต้น (ใช้ flask run หรือ python app.py ก็ได้)
-CMD ["python", "app.py"]
+CMD ["gunicorn", "app:app", "--bind", "0.0.0.0:5000"]
+
